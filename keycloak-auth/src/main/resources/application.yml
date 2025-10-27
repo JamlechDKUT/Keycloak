@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: keycloak-auth
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5435/keycloak
+    username: keycloak
+    password: fedora
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/auth-server
+          jwk-set-uri: http://localhost:8081/realms/auth-server/protocol/openid-connect/certs
+server:
+  port: 8085
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+    com.jamlech: DEBUG
+
+jwt:
+  auth:
+    converter:
+      resource-id: jamlech
+      principle-attribute: preferred_username
